@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeXTSTEP UI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+    <div class="next-window-wrapper" id="resizable-window" tabindex="0">
+        <div class="next-title-bar" id="title-bar">
+            <div class="next-title-btn btn-close" onclick="closeWindow()">X</div>
+            <div class="next-title-text" id="drag-zone">NeXTSTEP Terminal</div>
+            <div class="btn-group">
+                <div class="next-title-btn btn-max" id="max-btn" title="Maximize">?</div>
+                <div class="next-title-btn btn-min" title="Miniaturize">.</div>
+            </div>
+        </div>
+        <div class="next-window next-flip" id="next-scroll-container">
+            <div class="next-unflip">
+                <div class="next-content">
+                    <h2 class="next-heading">System 3.3</h2>
+                    <p class="next-body">Scrollbar: <b>Left & Top</b></p>
+                    <p class="next-body">Right-click the title bar for the menu.</p>
+                    <div class="spacer"></div>
+                </div>
+            </div>
+        </div>
+        <div class="next-resize-handle" id="resize-handle"></div>
+    </div>
+
+    <!-- Context Menu -->
+    <div id="next-menu" class="next-menu">
+        <div class="next-menu-item" onclick="alert('NeXTSTEP v3.3\n(c) 1992 NeXT Computer, Inc.')">Info...</div>
+        <div class="next-menu-item" onclick="toggleDarkMode()">Toggle Theme</div>
+        <div class="next-menu-item" onclick="location.reload()">Reset System</div>
+        <div class="next-menu-separator"></div>
+        <div class="next-menu-item" onclick="closeWindow()">Close</div>
+    </div>
+
+    <!-- Dashboard Toggle Button -->
+    <div id="next-dashboard-toggle" class="next-dashboard-btn">N</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
