@@ -1,7 +1,10 @@
+/* --- NE XTSTEP SYSTEM VARIABLES --- */
 :root {
     --font-header: "Helvetica Neue", "Helvetica", "Arial", sans-serif;
     --font-body: "Helvetica Neue", "Helvetica", "Arial", sans-serif;
     --font-ui: "Geneva", "Verdana", sans-serif;
+
+    /* Original Palette */
     --next-bg: #fff;
     --next-text: #000;
     --next-gray-light: #ccc;
@@ -9,6 +12,13 @@
     --next-gray-dark: #555;
     --next-bevel-light: #eee;
     --next-bevel-dark: #666;
+
+    /* Interactive Palette */
+    --next-hover-bg: #ddd;
+    --next-hover-light: #fff;
+    --next-hover-dark: #888;
+    
+    /* State Colors */
     --title-bg-active: #000;
     --title-bg-inactive: #999;
 }
@@ -17,7 +27,7 @@
     --next-bg: #1e1e1e;
     --next-text: #ddd;
     --next-gray-light: #444;
-    --next-gray-mid: #333;
+    --next-gray-mid: #2a2a2a;
     --next-gray-dark: #111;
     --next-bevel-light: #555;
     --next-bevel-dark: #000;
@@ -25,8 +35,7 @@
     --title-bg-inactive: #222;
 }
 
-body { background: #555; margin: 20px; }
-
+/* --- WINDOW WRAPPER & DRAG LOGIC --- */
 .next-window-wrapper {
     position: absolute;
     width: 450px;
@@ -37,10 +46,12 @@ body { background: #555; margin: 20px; }
     --current-title-bg: var(--title-bg-inactive);
 }
 
-.next-window-wrapper.is-active, .next-window-wrapper:focus-within {
+.next-window-wrapper.is-active, 
+.next-window-wrapper:focus-within {
     --current-title-bg: var(--title-bg-active);
 }
 
+/* --- TITLE BAR --- */
 .next-title-bar {
     background: var(--current-title-bg);
     color: #fff;
@@ -51,6 +62,7 @@ body { background: #555; margin: 20px; }
     font-family: var(--font-header);
     font-size: 12px;
     font-weight: bold;
+    user-select: none;
 }
 
 .next-title-text { flex-grow: 1; text-align: center; cursor: move; }
@@ -66,6 +78,7 @@ body { background: #555; margin: 20px; }
     font-family: var(--font-ui);
 }
 
+/* --- THE FLIPPED CONTENT AREA (TOP/LEFT SCROLL) --- */
 .next-flip {
     flex-grow: 1;
     overflow: auto;
@@ -76,31 +89,92 @@ body { background: #555; margin: 20px; }
 
 .next-unflip { transform: scaleY(-1); direction: ltr; }
 
-.next-content { background: var(--next-bg); color: var(--next-text); padding: 20px; min-height: 100%; }
+.next-content { 
+    background: var(--next-bg); 
+    color: var(--next-text); 
+    padding: 20px; 
+    min-height: 100%; 
+    font-family: var(--font-body);
+}
 
 .spacer { width: 800px; height: 600px; }
 
-/* NeXTSTEP Scrollbars */
+/* --- SCROLLBAR CORE --- */
 ::-webkit-scrollbar { width: 18px; height: 18px; }
-::-webkit-scrollbar-track { background: var(--next-gray-mid); border-right: 1px solid #000; border-bottom: 1px solid #000; }
+
+/* The Trough (Track) - Color managed by JS for directional tinting */
+::-webkit-scrollbar-track { 
+    background-color: var(--track-color, var(--next-gray-mid));
+    background-image: var(--track-gradient, none);
+    border-right: 1px solid #000; 
+    border-bottom: 1px solid #000; 
+}
+
+/* --- THE THUMB (HANDLE) --- */
 ::-webkit-scrollbar-thumb {
-    background: var(--next-gray-light);
+    background-color: var(--next-gray-light);
     border: 2px solid;
     border-color: var(--next-bevel-light) var(--next-bevel-dark) var(--next-bevel-dark) var(--next-bevel-light);
 }
 
+/* Thumb Hover: Brighten */
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--next-hover-bg) !important;
+    border-color: var(--next-hover-light) var(--next-hover-dark) var(--next-hover-dark) var(--next-hover-light) !important;
+}
+
+/* Thumb Active: Swap Colors (Pressed Look) */
+::-webkit-scrollbar-thumb:active {
+    background-color: var(--next-gray-mid) !important;
+    border-color: var(--next-bevel-dark) var(--next-bevel-light) var(--next-bevel-light) var(--next-bevel-dark) !important;
+}
+
+/* --- SCROLLBAR BUTTONS (ARROWS) --- */
 ::-webkit-scrollbar-button {
-    background: var(--next-gray-light);
+    display: block;
+    background-color: var(--next-gray-light);
     border: 2px solid;
     border-color: var(--next-bevel-light) var(--next-bevel-dark) var(--next-bevel-dark) var(--next-bevel-light);
     background-repeat: no-repeat;
     background-position: center;
+    width: 18px;
+    height: 18px;
 }
 
-/* Arrows */
-::-webkit-scrollbar-button:vertical:decrement { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='18' height='18'%3E%3Cpath d='M4 11 L9 6 L14 11 Z' fill='black'/%3E%3C/svg%3E"); }
-::-webkit-scrollbar-button:vertical:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='18' height='18'%3E%3Cpath d='M4 7 L9 12 L14 7 Z' fill='black'/%3E%3C/svg%3E"); }
+/* Button Hover: Brighten */
+::-webkit-scrollbar-button:hover {
+    background-color: var(--next-hover-bg) !important;
+    border-color: var(--next-hover-light) var(--next-hover-dark) var(--next-hover-dark) var(--next-hover-light) !important;
+}
 
+/* Button Active: Swap Colors (Pressed Look) */
+::-webkit-scrollbar-button:active {
+    background-color: var(--next-gray-mid) !important;
+    border-color: var(--next-bevel-dark) var(--next-bevel-light) var(--next-bevel-light) var(--next-bevel-dark) !important;
+}
+
+/* --- TRIANGLE DECORATIONS --- */
+/* Vertical UP (Decrement) */
+::-webkit-scrollbar-button:vertical:decrement {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M4,12 L9,6 L14,12 Z' fill='black'/%3E%3C/svg%3E");
+}
+
+/* Vertical DOWN (Increment) */
+::-webkit-scrollbar-button:vertical:increment {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M4,6 L9,12 L14,6 Z' fill='black'/%3E%3C/svg%3E");
+}
+
+/* Horizontal LEFT (Decrement) */
+::-webkit-scrollbar-button:horizontal:decrement {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M12,4 L6,9 L12,14 Z' fill='black'/%3E%3C/svg%3E");
+}
+
+/* Horizontal RIGHT (Increment) */
+::-webkit-scrollbar-button:horizontal:increment {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M6,4 L12,9 L6,14 Z' fill='black'/%3E%3C/svg%3E");
+}
+
+/* --- MISC UI ELEMENTS --- */
 .next-resize-handle {
     position: absolute; bottom: 0; right: 0; width: 18px; height: 18px;
     background: var(--next-gray-light); border: 1px solid #000; cursor: nwse-resize;
@@ -113,7 +187,7 @@ body { background: #555; margin: 20px; }
     font-family: var(--font-ui); font-size: 13px;
 }
 
-.next-menu-item { padding: 6px 10px; border-bottom: 1px solid var(--next-gray-dark); cursor: pointer; }
+.next-menu-item { padding: 6px 10px; border-bottom: 1px solid var(--next-gray-dark); cursor: pointer; color: black; }
 .next-menu-item:hover { background: var(--next-gray-dark); color: #fff; }
 
 .next-dashboard-btn {
@@ -121,4 +195,10 @@ body { background: #555; margin: 20px; }
     background: var(--next-gray-light); border: 2px solid #000; border-radius: 4px;
     display: flex; align-items: center; justify-content: center;
     font-family: var(--font-header); font-weight: bold; cursor: pointer; z-index: 1000001;
+}
+
+/* Hidden elements logic */
+::-webkit-scrollbar-button:start:increment,
+::-webkit-scrollbar-button:start:decrement {
+    display: none;
 }
